@@ -1,0 +1,27 @@
+THIRD-PARTY NOTICES / 第三方资源与授权说明
+===========================================
+
+1. Tone.js 15.1.22
+   License: MIT
+   Project: https://github.com/Tonejs/Tone.js
+   Bundled locally at vendor/Tone.js (license file at vendor/Tone.js.LICENSE.txt).
+
+2. tonejs-instruments (sample collection & manifest mapping)
+   Repository: https://github.com/nbrosowsky/tonejs-instruments
+   Code License: MIT — Copyright (c) 2018 Nicholaus P. Brosowsky
+   Samples License (declared by packager): Creative Commons Attribution 3.0 Unported (CC BY 3.0)
+   https://creativecommons.org/licenses/by/3.0/
+
+   Per-set original source credits (per upstream licenses/sample-source-info.txt):
+   - samples/piano (85 files)          -> VSO2: VSCO 2 Community Edition, Versilian Studios
+                                         http://vis.versilstudios.net/vsco-community.html
+   - samples/guitar-acoustic (37 files)-> Iowa: University of Iowa Musical Instrument Samples (MIS)
+                                         http://theremin.music.uiowa.edu/
+   - samples/guitar-nylon (28 files)   -> Freesound user quartertone, sound 11573
+                                         https://freesound.org/people/quartertone/sounds/11573/
+                                         (upstream outlier B1.mp3 excluded)
+   - samples/guitar-electric (17 files)-> Karoryfer Samples
+                                         https://www.karoryfer.com/karoryfer-samples
+
+   Upstream processing & our modifications (required by CC BY 3.0 3(a)(3)) and full details:
+   See licenses/SAMPLE_ATTRIBUTION.txt (also summarized in README.md).

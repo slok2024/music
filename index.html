@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>弦屿 SONORA · 虚拟钢琴与吉他音乐工作室</title>
+  <meta name="description" content="基于真实采样的网页钢琴与吉他乐器：支持电脑键盘、鼠标滑奏、扫弦、和弦库、自动伴奏、名曲跟弹与录音导出。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141720'/%3E%3Cpath d='M14 38V26m9 18V20m9 32V12m9 32V20m9 18V26' stroke='%23eeb35d' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-instrument="piano">
+  <!-- Inline SVG Icon Sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <symbol id="i-piano" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6.5Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M7 14v6m4-6v6m4-6v6m3-11v7M10 8v7m4-7v7"/></symbol>
+    <symbol id="i-guitar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m14.5 9.5 5-5M17 3l4 4M8.8 12.2c-1.7.4-4.3.4-5.2 2.4-.9 2.1.8 4.4 2.8 5.2 2.1.9 4.4-.2 5.5-1.7 1-1.4.8-2.8 2-4l2-2c1.2-1.2.2-3.4-1.4-3.2-1.6.2-2.4 1.2-3.5 2.3l-2.2 1Z"/><circle cx="7.6" cy="15.6" r="1.5" fill="currentColor"/></symbol>
+    <symbol id="i-metro" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6l4 17H5L9 3Z"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="m12 14 4.5-8M8 16h8"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M9.6 9.2a2.5 2.5 0 0 1 4.8.9c0 1.8-2.4 2.1-2.4 3.7"/><circle cx="12" cy="17" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8 3H3v5m13-5h5v5M8 21H3v-5m13 5h5v-5"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M11 5 6 9H3v6h3l5 4V5Zm4.5 3.5a5 5 0 0 1 0 7m3-10a9 9 0 0 1 0 13"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.8c0-.8.9-1.3 1.6-.8l11 7.2c.6.4.6 1.2 0 1.6l-11 7.2c-.7.5-1.6 0-1.6-.8V4.8Z"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Zm7 12 .9 3.1L23 18l-3.1.9L19 22l-.9-3.1L15 18l3.1-.9L19 14Z"/></symbol>
+    <symbol id="i-midi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="9" r="1.3" fill="currentColor"/><circle cx="15" cy="9" r="1.3" fill="currentColor"/><circle cx="7.5" cy="13.5" r="1.3" fill="currentColor"/><circle cx="16.5" cy="13.5" r="1.3" fill="currentColor"/><circle cx="12" cy="15" r="1.3" fill="currentColor"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20 11a8 8 0 0 0-14.3-4.9L4 8m0-5v5h5m-5 5a8 8 0 0 0 14.3 4.9L20 16m0 5v-5h-5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13M10 11v6m4-6v6"/></symbol>
+    <symbol id="i-loop" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M17 2.5 20.5 6 17 9.5M4 11V9.5A3.5 3.5 0 0 1 7.5 6h13M7 21.5 3.5 18 7 14.5m13-1.5v1.5a3.5 3.5 0 0 1-3.5 3.5h-13"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></symbol>
+  </svg>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-a"></div>
+    <div class="ambient-orb orb-b"></div>
+    <div class="grain-layer"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><path d="M8 23V17m6 12V11m6 22V7m6 26V11m6 12V17" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/></svg>
+      </div>
+      <div class="brand-copy">
+        <div class="brand-title">弦屿 <span>SONORA</span></div>
+        <div class="brand-sub">虚拟钢琴与吉他音乐工作室</div>
+      </div>
+    </div>
+
+    <nav class="instrument-switch" role="tablist" aria-label="切换乐器">
+      <div class="switch-glider" id="switchGlider"></div>
+      <button class="inst-tab active" id="tabPiano" role="tab" aria-selected="true" data-inst="piano">
+        <svg class="icon"><use href="#i-piano"/></svg>
+        <span class="tab-cn">钢琴</span><span class="tab-en">Piano</span>
+      </button>
+      <button class="inst-tab" id="tabGuitar" role="tab" aria-selected="false" data-inst="guitar">
+        <svg class="icon"><use href="#i-guitar"/></svg>
+        <span class="tab-cn">吉他</span><span class="tab-en">Guitar</span>
+      </button>
+    </nav>
+
+    <div class="top-actions">
+      <button class="chip-btn" id="midiBtn" title="连接外接 USB / 蓝牙 MIDI 键盘">
+        <svg class="icon"><use href="#i-midi"/></svg><span class="hide-sm">MIDI</span><i class="mini-dot" id="midiDot"></i>
+      </button>
+      <button class="chip-btn" id="helpBtn" title="查看键盘映射与演奏指南">
+        <svg class="icon"><use href="#i-help"/></svg><span class="hide-sm">指南</span>
+      </button>
+      <button class="icon-btn" id="fullscreenBtn" title="全屏演奏">
+        <svg class="icon"><use href="#i-expand"/></svg>
+      </button>
+      <div class="status-pill" id="statusPill" title="音源加载状态">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">正在准备音源…</span>
+        <div class="status-progress"><i id="statusProgressBar"></i></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="file-banner hidden" id="fileProtocolBanner">
+    <div>
+      <strong>检测到直接双击打开了 HTML 文件</strong>
+      <span>浏览器安全策略会拦截本地 MP3 采样加载。请关闭本页，双击同目录下的 <code>启动音乐工作室.bat</code>（或备用 <code>启动音乐工作室.cmd</code>），它会自动开启本地服务并打开浏览器（无需联网）。</span>
+    </div>
+  </div>
+
+  <main class="workspace">
+    <!-- Acoustic Console Strip -->
+    <section class="console-strip glass-card">
+      <div class="now-playing">
+        <div class="np-eyebrow" id="npEyebrow">音乐厅三角钢琴 · CONCERT GRAND</div>
+        <div class="np-main">
+          <span class="np-note" id="npNote">C4</span>
+          <div class="np-sub">
+            <div class="np-note-cn" id="npNoteCn">中央 C · Do</div>
+            <div class="np-freq" id="npFreq">261.63 Hz</div>
+          </div>
+        </div>
+        <div class="np-chord" id="npChord">按下琴键，或使用电脑键盘 Z 行 / Q 行演奏</div>
+      </div>
+      <div class="visualizer-wrap">
+        <div class="viz-header"><span>LIVE ACOUSTIC ANALYZER</span><span id="vizPeakDb">-∞ dB</span></div>
+        <canvas id="visualizerCanvas"></canvas>
+      </div>
+      <div class="session-panel">
+        <div class="stat-block"><span class="stat-val" id="statNotes">0</span><span class="stat-label">已奏音符</span></div>
+        <div class="stat-divider"></div>
+        <div class="volume-block">
+          <div class="volume-head"><svg class="icon"><use href="#i-volume"/></svg><span id="masterVolumeVal">82%</span></div>
+          <input type="range" id="masterVolume" min="0" max="100" value="82" aria-label="主音量" />
+        </div>
+      </div>
+    </section>
+
+    <div class="studio-grid">
+      <!-- Left: Main Instrument Stage -->
+      <div class="stage-column">
+        <section class="control-rack glass-card">
+          <!-- Piano Controls -->
+          <div class="inst-controls" id="pianoControls">
+            <div class="preset-group">
+              <span class="control-caption">音色</span>
+              <div class="preset-pills" id="pianoPresetPills">
+                <button class="preset-pill active" data-piano-preset="grand"><strong>音乐厅三角钢琴</strong><small>Concert Grand</small></button>
+                <button class="preset-pill" data-piano-preset="warm"><strong>柔光暖音钢琴</strong><small>Warm Felt</small></button>
+                <button class="preset-pill" data-piano-preset="ep"><strong>复古电钢琴</strong><small>Vintage EP</small></button>
+              </div>
+            </div>
+            <div class="rack-divider"></div>
+            <div class="rack-compact-controls">
+              <div class="control-unit">
+                <span class="control-caption">键盘基准八度</span>
+                <div class="stepper">
+                  <button id="octaveMinus" aria-label="降低八度">−</button>
+                  <strong id="octaveLabel">C4</strong>
+                  <button id="octavePlus" aria-label="升高八度">+</button>
+                </div>
+              </div>
+              <div class="control-unit">
+                <span class="control-caption">键面标签</span>
+                <select id="labelMode" class="select-input">
+                  <option value="both">键位 + 音名</option>
+                  <option value="keys">仅电脑键位</option>
+                  <option value="notes">仅音名</option>
+                  <option value="solfege">唱名 Do Re Mi</option>
+                  <option value="none">纯净琴面</option>
+                </select>
+              </div>
+              <div class="control-unit">
+                <span class="control-caption">延音踏板</span>
+                <button id="sustainPedal" class="pedal-btn"><i class="pedal-led"></i>踏板<kbd>Space</kbd></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Guitar Controls -->
+          <div class="inst-controls hidden" id="guitarControls">
+            <div class="preset-group guitar-presets">
+              <span class="control-caption">吉他音色</span>
+              <div class="preset-pills four" id="guitarPresetPills">
+                <button class="preset-pill active" data-guitar-preset="acoustic"><strong>钢弦民谣</strong><small>Acoustic</small><i class="pill-loader"></i></button>
+                <button class="preset-pill" data-guitar-preset="nylon"><strong>尼龙古典</strong><small>Nylon</small><i class="pill-loader"></i></button>
+                <button class="preset-pill" data-guitar-preset="clean"><strong>清音电琴</strong><small>Clean</small><i class="pill-loader"></i></button>
+                <button class="preset-pill" data-guitar-preset="rock"><strong>过载摇滚</strong><small>Overdrive</small><i class="pill-loader"></i></button>
+              </div>
+            </div>
+            <div class="rack-divider"></div>
+            <div class="rack-compact-controls guitar-compact">
+              <div class="control-unit">
+                <span class="control-caption">弹奏模式</span>
+                <div class="mini-segment" id="guitarModeGroup">
+                  <button class="active" data-gmode="chord">和弦弹唱</button>
+                  <button data-gmode="solo">自由指板</button>
+                </div>
+              </div>
+              <div class="control-unit">
+                <span class="control-caption">变调夹 Capo</span>
+                <div class="stepper">
+                  <button id="capoMinus">−</button>
+                  <strong id="capoLabel">0</strong>
+                  <button id="capoPlus">+</button>
+                </div>
+              </div>
+              <div class="control-unit slider-unit">
+                <span class="control-caption">扫弦间隔 <b id="strumSpreadVal">32ms</b></span>
+                <input type="range" id="strumSpread" min="10" max="80" value="32" />
+              </div>
+              <div class="control-unit">
+                <span class="control-caption">护弦</span>
+                <button id="palmMuteBtn" class="toggle-btn">开放延音</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="instrument-stage glass-card" id="instrumentStage">
+          <div class="stage-topline">
+            <div class="serial-plate">
+              <span class="serial-logo">SONORA</span>
+              <span class="serial-model" id="serialModel">CONCERT SERIES · 61-KEY STUDIO</span>
+            </div>
+            <div class="stage-tools" id="pianoStageTools">
+              <div class="mini-segment" id="pianoSizeGroup" title="调整琴键宽度">
+                <button data-psize="fit" class="active">适配屏宽</button>
+                <button data-psize="medium">适中</button>
+                <button data-psize="wide">加宽</button>
+              </div>
+              <select id="scaleHighlight" class="select-input small" title="在琴键上高亮音阶">
+                <option value="">音阶高亮：关</option>
+                <option value="major">C 大调音阶</option>
+                <option value="pentatonic">C 五声音阶</option>
+                <option value="blues">C 蓝调音阶</option>
+              </select>
+              <button class="text-btn" id="centerPianoBtn">回到中央 C</button>
+            </div>
+            <div class="stage-tools hidden" id="guitarStageTools">
+              <select id="fretLabelMode" class="select-input small" title="指板标注内容">
+                <option value="chord">和弦指法点</option>
+                <option value="note">音名标注</option>
+                <option value="interval">音程级数</option>
+                <option value="none">纯净指板</option>
+              </select>
+              <button class="text-btn" id="dampBtn" title="快捷键 C">消音止弦 <kbd>C</kbd></button>
+            </div>
+          </div>
+
+          <!-- Piano -->
+          <div id="pianoView" class="piano-view">
+            <div class="piano-minimap" id="pianoMinimap" title="点击或拖动快速定位音域">
+              <div class="minimap-ticks" id="minimapTicks"></div>
+              <div class="minimap-window" id="minimapWindow"></div>
+            </div>
+            <div class="piano-scroll" id="pianoScroll">
+              <div class="piano-cabinet">
+                <div class="wood-cheek left"></div>
+                <div class="piano-center">
+                  <div class="fallboard">
+                    <span class="fallboard-brand">SONORA</span>
+                    <span class="fallboard-sub">CONCERT GRAND</span>
+                    <div class="fallboard-lights">
+                      <i id="fbPowerLed"></i><i id="fbSustainLed"></i><i></i>
+                    </div>
+                  </div>
+                  <div class="felt-strip"></div>
+                  <div class="keys-container" id="keysContainer">
+                    <div class="white-keys" id="whiteKeys"></div>
+                    <div class="black-keys" id="blackKeys"></div>
+                  </div>
+                </div>
+                <div class="wood-cheek right"></div>
+              </div>
+            </div>
+
+            <div class="piano-roll-panel">
+              <div class="roll-head">
+                <div class="roll-title-wrap">
+                  <span class="control-caption roll-title">实时音符轨迹 · PIANO ROLL</span>
+                  <span class="roll-legend"><i class="lg-user"></i>我的弹奏</span>
+                  <span class="roll-legend"><i class="lg-auto"></i>示范 / 试听</span>
+                </div>
+                <div class="roll-tools">
+                  <select id="rollWindow" class="select-input small" aria-label="轨迹时间窗口">
+                    <option value="5000">5 秒窗口</option>
+                    <option value="8000" selected>8 秒窗口</option>
+                    <option value="12000">12 秒窗口</option>
+                  </select>
+                  <button class="text-btn" id="clearRollBtn">清空轨迹</button>
+                </div>
+              </div>
+              <div class="piano-roll-canvas-wrap">
+                <canvas id="pianoRollCanvas"></canvas>
+              </div>
+              <div class="piano-fx-strip">
+                <div class="fx-slider-unit">
+                  <span class="control-caption">混响空间 <b id="fxReverbVal">38%</b></span>
+                  <input type="range" id="fxReverb" min="0" max="100" value="38" aria-label="混响深度" />
+                </div>
+                <div class="fx-slider-unit">
+                  <span class="control-caption">回声延迟 <b id="fxDelayVal">8%</b></span>
+                  <input type="range" id="fxDelay" min="0" max="100" value="8" aria-label="延迟量" />
+                </div>
+                <div class="fx-slider-unit">
+                  <span class="control-caption">音色明亮度 <b id="fxBrightVal">95%</b></span>
+                  <input type="range" id="fxBright" min="20" max="100" value="95" aria-label="音色明亮度" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Guitar -->
+          <div id="guitarView" class="guitar-view hidden">
+            <div class="guitar-banner">
+              <div class="active-chord-summary">
+                <div class="chord-svg-box" id="chordDiagramSvg" title="标准吉他和弦图（相对变调夹）"></div>
+                <div class="chord-meta">
+                  <span class="eyebrow">CURRENT CHORD · 当前和弦</span>
+                  <h3 id="activeChordTitle">C 大三和弦</h3>
+                  <div class="chord-frets-code" id="activeFretsCode">x 3 2 0 1 0</div>
+                  <div class="chord-tones" id="activeChordTones">C · E · G</div>
+                </div>
+              </div>
+              <div class="strum-buttons">
+                <span class="control-caption">右手扫弦</span>
+                <div class="strum-btn-row">
+                  <button class="strum-action primary" id="strumDownBtn"><b>↓</b><span>下扫</span><kbd>Space</kbd></button>
+                  <button class="strum-action" id="strumUpBtn"><b>↑</b><span>上扫</span><kbd>⇧Space</kbd></button>
+                  <button class="strum-action" id="arpBtn"><b>≋</b><span>分解</span></button>
+                  <button class="strum-action" id="muteStrumBtn"><b>✕</b><span>切音</span><kbd>C</kbd></button>
+                </div>
+              </div>
+              <div class="quick-chords-block">
+                <span class="control-caption">快捷和弦垫 · 键盘 A S D F G H</span>
+                <div class="quick-chords-grid" id="quickChordsGrid"></div>
+              </div>
+            </div>
+
+            <div class="fretboard-scroll" id="fretboardScroll">
+              <div class="fretboard-shell">
+                <div class="fretboard-wood">
+                  <div class="fretboard-grid" id="fretboardGrid"></div>
+                </div>
+                <div class="fretboard-caption">
+                  <span>6 弦（低音 E）在上 · 1 弦（高音 E）在下</span>
+                  <span id="fretboardHint">按住鼠标上下滑过品格弹奏旋律，或划动下方琴弦扫弦</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="string-pickpad">
+              <div class="pickpad-head">
+                <span class="control-caption">触控拨弦台 · 按住鼠标划过琴弦即可扫弦（支持触屏）</span>
+                <span class="pickpad-dir" id="strumDirLabel">← 准备拨弦 →</span>
+              </div>
+              <canvas id="stringsCanvas"></canvas>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right: Harmony Lab & Backing Groove -->
+      <aside class="side-column">
+        <section class="glass-card harmony-card">
+          <div class="card-heading">
+            <div class="heading-title"><span class="heading-dot"></span>和弦实验室</div>
+            <span class="heading-tag">双乐器同步高亮</span>
+          </div>
+          <div class="field-label">根音 ROOT</div>
+          <div class="root-grid" id="rootGrid"></div>
+          <div class="field-label">和弦性质 TYPE</div>
+          <div class="quality-grid" id="qualityGrid"></div>
+
+          <div class="chord-hero">
+            <div class="chord-hero-info">
+              <div class="chord-hero-title"><span id="chordHeroLabel">C</span><em id="chordHeroSuffix"></em></div>
+              <div class="chord-hero-cn" id="chordHeroCn">大三和弦 · Major</div>
+              <p class="chord-hero-desc" id="chordHeroDesc">明亮、坚定、开阔</p>
+            </div>
+            <div class="chord-hero-btns">
+              <button class="icon-text-btn accent-soft" id="playChordBtn" title="试听当前和弦">试听</button>
+              <button class="icon-text-btn" id="arpeggioChordBtn" title="分解琶音试听">琶音</button>
+              <button class="icon-text-btn accent-fill" id="addToSeqBtn" title="把当前和弦添加到右侧进行序列">+ 进行</button>
+            </div>
+          </div>
+          <div class="chord-notes-row" id="chordNotesRow"></div>
+        </section>
+
+        <section class="glass-card groove-card">
+          <div class="card-heading">
+            <div class="heading-title"><span class="heading-dot"></span>节奏与自动伴奏</div>
+            <span class="groove-state" id="grooveStatus">待机</span>
+          </div>
+
+          <div class="field-row">
+            <span class="field-label no-margin">和弦进行</span>
+            <select id="progressionSelect" class="select-input small"></select>
+          </div>
+          <div class="sequence-strip" id="sequenceStrip"></div>
+
+          <div class="mini-controls-row">
+            <div class="inline-control">
+              <span>移调</span>
+              <div class="stepper tiny">
+                <button id="transposeMinus">−</button><strong id="transposeVal">0</strong><button id="transposePlus">+</button>
+              </div>
+            </div>
+            <div class="inline-control">
+              <span>每和弦</span>
+              <select id="beatsPerChord" class="select-input small">
+                <option value="4">1 小节</option>
+                <option value="2">2 拍</option>
+                <option value="1">1 拍</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-label">节奏型 STYLE</div>
+          <div class="pattern-grid" id="patternGrid"></div>
+
+          <div class="bpm-block">
+            <div class="bpm-head">
+              <span>BPM 速度</span>
+              <div class="bpm-num"><strong id="bpmVal">88</strong><button id="tapTempoBtn" title="连续点击测速">TAP</button></div>
+            </div>
+            <input type="range" id="bpmSlider" min="50" max="170" value="88" />
+          </div>
+
+          <div class="groove-actions">
+            <button class="btn-primary" id="grooveStartBtn">
+              <svg class="icon"><use href="#i-play"/></svg><span>开始自动伴奏</span>
+            </button>
+            <button class="btn-outline" id="metroToggleBtn" title="节拍器开关（MIDI 踏板亦支持）">
+              <svg class="icon"><use href="#i-metro"/></svg><span>节拍器</span>
+            </button>
+          </div>
+          <div class="metro-leds" id="metroLeds"><i></i><i></i><i></i><i></i></div>
+        </section>
+      </aside>
+    </div>
+
+    <!-- Bottom Deck: Songs & Recording -->
+    <section class="deck-grid">
+      <div class="glass-card demo-card">
+        <div class="card-heading">
+          <div class="heading-title"><svg class="icon accent-icon"><use href="#i-disc"/></svg>名曲音乐厅</div>
+          <div class="duet-toggle-wrap">
+            <label class="switch-label" title="旋律在当前乐器演奏，伴奏自动由另一乐器柔和配合">
+              <input type="checkbox" id="duetToggle" checked /><span class="switch-track"></span><span>双乐器合奏伴奏</span>
+            </label>
+          </div>
+        </div>
+        <div class="song-list" id="songList"></div>
+        <div class="demo-controls">
+          <div class="speed-group" id="demoSpeedGroup">
+            <span class="control-caption">速度</span>
+            <button data-speed="0.6">0.6×</button>
+            <button data-speed="0.8">0.8×</button>
+            <button data-speed="1" class="active">1.0×</button>
+            <button data-speed="1.25">1.25×</button>
+          </div>
+          <div class="demo-action-btns">
+            <button class="btn-primary" id="demoPlayBtn">
+              <svg class="icon"><use href="#i-play"/></svg><span>播放示范</span>
+            </button>
+            <button class="btn-outline accent-border" id="followBtn">
+              <svg class="icon"><use href="#i-sparkle"/></svg><span>跟我弹</span>
+            </button>
+          </div>
+        </div>
+        <div class="demo-progress-row">
+          <div class="progress-track"><i id="demoProgressBar"></i></div>
+          <span id="demoStatusText">选择曲目，聆听示范或开启“跟我弹”逐音练习</span>
+        </div>
+        <div class="follow-banner hidden" id="followBanner">
+          <span class="follow-pulse"></span>
+          <span>请弹奏</span>
+          <strong id="followTargetNote">E5</strong>
+          <span class="follow-sub" id="followHint">按亮起的琴键 / 品格（任意八度皆可）</span>
+          <span class="follow-streak" id="followStreak">0 / 0</span>
+        </div>
+      </div>
+
+      <div class="glass-card record-card">
+        <div class="card-heading">
+          <div class="heading-title"><span class="rec-dot-static"></span>灵感录音工作台</div>
+          <span class="rec-badge" id="recordBadge">READY</span>
+        </div>
+
+        <div class="rec-main-row">
+          <button class="record-circle" id="recordBtn" aria-label="开始录音">
+            <span class="record-inner"></span>
+          </button>
+          <div class="rec-time-block">
+            <div class="rec-timer" id="recordTimer">00:00.0</div>
+            <div class="rec-sub" id="recSubText">按下红色圆钮，实时录制你的演奏与声音</div>
+          </div>
+          <div class="rec-side-btns">
+            <button class="icon-label-btn" id="playRecBtn" disabled><svg class="icon"><use href="#i-play"/></svg><span>回放</span></button>
+            <button class="icon-label-btn" id="loopRecBtn" title="循环回放"><svg class="icon"><use href="#i-loop"/></svg><span>循环</span></button>
+            <button class="icon-label-btn" id="clearRecBtn" title="清空录音"><svg class="icon"><use href="#i-trash"/></svg><span>清空</span></button>
+          </div>
+        </div>
+
+        <div class="rec-info-box" id="recInfo">暂无录音片段 · 支持导出通用 MIDI 乐谱文件与音频文件</div>
+
+        <div class="export-row">
+          <button class="btn-outline" id="exportMidiBtn" disabled>
+            <svg class="icon"><use href="#i-download"/></svg>导出 MIDI (.mid)
+          </button>
+          <button class="btn-outline" id="exportAudioBtn" disabled>
+            <svg class="icon"><use href="#i-download"/></svg>导出音频
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="shortcut-bar" id="shortcutBar"></div>
+      <div class="credits">
+        <span>音色采样（CC BY 3.0）：VSCO 2 (Versilian) · University of Iowa MIS · Karoryfer · quartertone (Freesound) · 整理：tonejs-instruments (MIT) · 引擎：Tone.js (MIT)</span>
+        <span>纯静态网页 · 可部署至 GitHub Pages / Cloudflare Pages / Nginx</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Help Modal -->
+  <div class="modal-backdrop hidden" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-panel glass-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="helpTitle">演奏指南 · 键盘映射与技巧</h2>
+          <p>所有功能离线可用，支持鼠标、触屏、电脑键盘和外接 MIDI 键盘。</p>
+        </div>
+        <button class="icon-btn" id="closeHelpBtn" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <div class="help-section">
+          <h3><svg class="icon"><use href="#i-piano"/></svg>钢琴模式 · 电脑键盘模拟双排琴键</h3>
+          <p class="help-tip">下排 <kbd>Z</kbd>–<kbd>M</kbd> 是基准八度（默认 C4–B4），白键黑键交错对应；上排 <kbd>Q</kbd>–<kbd>P</kbd> 是高八度（C5 起），数字 <kbd>2 3 5 6 7 9 0</kbd> 是高八度黑键。<kbd>←</kbd> <kbd>→</kbd> 整体移动八度，按住 <kbd>Space</kbd> 踩下延音踏板。</p>
+          <div class="qwerty-cheat" id="qwertyCheat"></div>
+          <p class="help-tip">鼠标按住滑过琴键可弹连音（刮奏）；点击琴键越靠下力度越响；外接 MIDI 键盘的延音踏板（CC64）可直接使用。</p>
+        </div>
+        <div class="help-section">
+          <h3><svg class="icon"><use href="#i-guitar"/></svg>吉他模式 · 扫弦、指板与和弦</h3>
+          <div class="guitar-help-grid">
+            <div><kbd>Space</kbd> 下扫和弦</div>
+            <div><kbd>Shift</kbd>+<kbd>Space</kbd> 上扫和弦</div>
+            <div><kbd>1</kbd>–<kbd>6</kbd> 依次拨响 6 弦至 1 弦</div>
+            <div><kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>G</kbd> <kbd>H</kbd> 六个快捷和弦</div>
+            <div><kbd>Z</kbd> / <kbd>X</kbd> 快速下扫 / 上扫</div>
+            <div><kbd>C</kbd> 右手切音 / 左手消音</div>
+          </div>
+          <p class="help-tip">在“和弦弹唱”模式下，先选根音和性质或直接点快捷和弦垫，再按空格扫弦；和弦数字相对变调夹（Capo）。在“自由指板”模式下，点击任意品格弹奏对应音，按住拖动即可滑音连奏。下方触控拨弦台按住鼠标上下划过琴弦时，会按划过方向依次拨响琴弦。</p>
+        </div>
+        <div class="help-section">
+          <h3><svg class="icon"><use href="#i-midi"/></svg>部署与离线使用说明</h3>
+          <p class="help-tip">音频采样受浏览器 file:// 安全策略限制，直接双击 index.html 无法读取本地 MP3。本地使用请双击目录内的 <code>启动音乐工作室.bat</code>（或在目录运行 <code>python -m http.server 8080</code>）。如需放到网站空间或 GitHub Pages，直接把整个文件夹原样上传即可运行。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="vendor/Tone.js"></script>
+  <script src="js/music-data.js"></script>
+  <script src="js/audio-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

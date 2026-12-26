@@ -1,0 +1,71 @@
+SAMPLE ATTRIBUTION & MODIFICATIONS MANIFEST (CC BY 3.0)
+=======================================================
+
+This project bundles 167 MP3 audio sample files copied unmodified (bit-for-bit)
+from the open-source "tonejs-instruments" repository:
+
+  Repository:  https://github.com/nbrosowsky/tonejs-instruments
+  Packager:    Nicholaus P. Brosowsky
+  Pack Code:   MIT License (see licenses/tonejs-instruments-LICENSE.md)
+  Pack Samples License (as declared in upstream LICENSE.md and README.md):
+               Creative Commons Attribution 3.0 Unported (CC BY 3.0)
+               https://creativecommons.org/licenses/by/3.0/
+
+1. DECLARED ORIGINAL SOURCES PER BUNDLED FOLDER
+-----------------------------------------------
+The upstream manifest file "licenses/sample-source-info.txt" maps each sample
+folder to its original source library as follows:
+
+[a] samples/piano/  (85 MP3 files, mapped MIDI notes 24..108 / C1..C8)
+    Upstream folder : https://github.com/nbrosowsky/tonejs-instruments/tree/master/samples/piano
+    Upstream credit : "piano - VSO2" in sample-source-info.txt
+    Original library: VSCO 2 Community Edition (VSCO 2 CE) — Versilian Studios
+    Project URL     : http://vis.versilstudios.net/vsco-community.html
+    Repository URL  : https://github.com/sgossner/VSCO-2-CE
+
+[b] samples/guitar-acoustic/  (37 MP3 files, mapped MIDI notes 38..74)
+    Upstream folder : https://github.com/nbrosowsky/tonejs-instruments/tree/master/samples/guitar-acoustic
+    Upstream credit : "guitar ac - Iowa" in sample-source-info.txt
+    Original library: University of Iowa Musical Instrument Samples (MIS)
+    Project URL     : http://theremin.music.uiowa.edu/
+
+[c] samples/guitar-nylon/  (28 MP3 files, mapped MIDI notes 38..82)
+    Upstream folder : https://github.com/nbrosowsky/tonejs-instruments/tree/master/samples/guitar-nylon
+    Upstream credit : "guitar ny - Freesound - 11573__quartertone__classicalguitar-multisampled"
+    Original author : quartertone (Freesound user)
+    Source item URL : https://freesound.org/people/quartertone/sounds/11573/
+    Community URL   : https://freesound.org
+    Note            : Upstream nylon set also included a low "B1.mp3" outlier outside
+                      standard classical guitar range; it is excluded here (see below).
+
+[d] samples/guitar-electric/  (17 MP3 files, mapped MIDI notes 37..84)
+    Upstream folder : https://github.com/nbrosowsky/tonejs-instruments/tree/master/samples/guitar-electric
+    Upstream credit : "guitar el - Karoryfer" in sample-source-info.txt
+    Original author : Karoryfer Samples
+    Project URL     : https://www.karoryfer.com/karoryfer-samples
+
+2. MODIFICATIONS (DISCLOSURE REQUIRED BY CC BY 3.0 SECTION 3(A)(3))
+-------------------------------------------------------------------
+(a) Modifications performed upstream by tonejs-instruments before this project:
+    As stated verbatim in the upstream README.md ("About the samples"):
+      "All the samples have been edited for consistency: trimming silence,
+       on/off ramp, volume-matching, normalizing, noise removal, and some
+       pitch-correction where necessary."
+    Upstream also distributed WAV, OGG, and MP3 versions of the samples.
+
+(b) Modifications / selections performed for SONORA Studio:
+    - Only the MP3 files were bundled (upstream WAV and OGG duplicates omitted).
+    - One upstream outlier file, samples/guitar-nylon/B1.mp3, was omitted because
+      B1 is far below standard 6-string guitar tuning and would skew pitch mapping.
+    - Filenames were NOT renamed on disk; a runtime index (js/music-data.js) maps
+      filenames (e.g. "As2.mp3" -> MIDI pitch number, A#2 = 46) for Tone.Sampler.
+    - No audio waveform editing, re-encoding, pitch-shifting, or sample-rate
+      conversion was performed on the bundled MP3 files themselves. Pitch
+      interpolation for missing intermediate notes is done at runtime in Web Audio.
+
+3. LICENSE TEXT LOCATION
+------------------------
+Full CC BY 3.0 legal code: https://creativecommons.org/licenses/by/3.0/legalcode
+Upstream pack MIT license and CC BY 3.0 declaration are in:
+- licenses/tonejs-instruments-LICENSE.md
+- licenses/sample-source-info.txt
